@@ -1,0 +1,90 @@
+﻿<div class="float-box" id="floatBox">
+    <button class="float-close" id="floatClose">✖</button>
+
+    <div class="float-text">
+        <span>第333期</span>
+    </div>
+
+    <img class="float-img" src="center_upload/2025/1128/8a9ad084ff4b477087bf6e02352a74b9.PNG" alt="">
+
+
+</div>
+
+    <button class="float-close" id="floatClose">✖</button>
+<style>
+.float-box {
+    position: fixed;
+    right: 20px;
+    bottom: 30vh;
+
+    text-align: center;
+    z-index: 99999;
+
+    background: transparent;
+    padding: 0;
+    transition: transform 0.4s ease;
+}
+
+.float-box.hidden {
+    transform: translateX(85px); /* thu vào bên phải */
+}
+
+.float-close {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+
+    background: #fff;
+    border: 1px solid #777;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 0;
+    color: #666;
+}
+
+.float-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 5px;
+}
+.float-box span:hover{
+    color: #FF0000;
+}
+
+.float-img {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 5px;
+}
+.float-img:hover {
+    filter: brightness(.95)
+}
+
+
+</style>
+<script>
+let floatBox = document.getElementById("floatBox");
+let closeBtn = document.getElementById("floatClose");
+let timer;
+
+// Thu vào khi cuộn
+window.addEventListener("scroll", () => {
+    floatBox.classList.add("hidden");
+
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+        floatBox.classList.remove("hidden");
+    }, 600);
+});
+
+// Bấm X thì tắt hoàn toàn
+closeBtn.addEventListener("click", () => {
+    floatBox.style.display = "none";
+});
+</script>
